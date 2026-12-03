@@ -45,13 +45,14 @@ if [ -n "$CYGWIN_PREFIX" ] ; then
     platlibs=$(cd $(dirname $($CC --print-prog-name=ld))/../sysroot/usr/lib && pwd -W)
     test -f $platlibs/libws2_32.a || { echo "error locating libws2_32" ; exit 1 ; }
     export LDFLAGS="$LDFLAGS -L$platlibs"
-
-    # m2w64 v15 workaround: https://github.com/conda-forge/m2-binary-packages-feedstock/pull/29
-    configure_args+=(--build=x86_64-pc-cygwin --host=x86_64-pc-cygwin)
 else
     # Get an updated config.sub and config.guess
     cp -f $BUILD_PREFIX/share/gnuconfig/config.* .
 fi
+
+
+# m2w64 v15 workaround: https://github.com/conda-forge/m2-binary-packages-feedstock/pull/29
+configure_args+=(--build=${CONDA_TOOLCHAIN_BUILD} --host=${CONDA_TOOLCHAIN_HOST})
 
 export PKG_CONFIG_LIBDIR=$uprefix/lib/pkgconfig:$uprefix/share/pkgconfig
 
