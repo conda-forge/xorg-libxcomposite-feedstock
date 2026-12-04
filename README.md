@@ -212,5 +212,6 @@ In order to produce a uniquely identifiable distribution:
 Feedstock Maintainers
 =====================
 
+* [@pkgw](https://github.com/pkgw/)
 * [@zklaus](https://github.com/zklaus/)
 
